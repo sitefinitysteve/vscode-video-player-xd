@@ -1,0 +1,81 @@
+{
+  "name": "video-preview-xd",
+  "publisher": "sitefinitysteve",
+  "displayName": "Video Preview XD",
+  "description": "Play webm, mp4, and other video files inside VS Code",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sitefinitysteve/video-preview-xd.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "video",
+    "player",
+    "webm",
+    "mp4",
+    "media",
+    "preview"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "videoPreviewXD.videoPlayer",
+        "displayName": "Video Player",
+        "selector": [
+          {
+            "filenamePattern": "*.webm"
+          },
+          {
+            "filenamePattern": "*.mp4"
+          },
+          {
+            "filenamePattern": "*.ogg"
+          },
+          {
+            "filenamePattern": "*.ogv"
+          },
+          {
+            "filenamePattern": "*.mov"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run copy-media && npm run compile",
+    "copy-media": "mkdir -p media/ogv && cp node_modules/video.js/dist/video.min.js media/ && cp node_modules/video.js/dist/video-js.min.css media/ && cp node_modules/ogv/dist/ogv.js node_modules/ogv/dist/ogv-support.js node_modules/ogv/dist/ogv-version.js node_modules/ogv/dist/ogv-demuxer-webm-wasm.* node_modules/ogv/dist/ogv-demuxer-ogg-wasm.* node_modules/ogv/dist/ogv-decoder-video-vp8-wasm.* node_modules/ogv/dist/ogv-decoder-video-vp9-wasm.* node_modules/ogv/dist/ogv-decoder-audio-opus-wasm.* node_modules/ogv/dist/ogv-decoder-audio-vorbis-wasm.* node_modules/ogv/dist/ogv-worker-audio.js node_modules/ogv/dist/ogv-worker-video.js media/ogv/",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "mkdir -p dist && vsce package --out dist/",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.0",
+    "@typescript-eslint/parser": "^6.7.0",
+    "@vscode/vsce": "^3.0.0",
+    "eslint": "^8.49.0",
+    "ogv": "^1.9.0",
+    "typescript": "^5.2.2",
+    "video.js": "^8.23.7"
+  }
+}

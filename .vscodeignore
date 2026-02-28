@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+out/test/**
+src/**
+.gitignore
+.eslintignore
+**/.eslintrc*
+tsconfig.json
+**/*.map
+testvideos/**
+dist/**
+assets/make_icon.py
+*.vsix
+package-lock.json
+node_modules/**
